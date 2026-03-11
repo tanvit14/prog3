@@ -1,0 +1,75 @@
+echo "# prog3" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/tanvit14/prog3.git
+git push -u origin main
+
+import sys
+import subprocess
+
+
+def ensure_nltk():
+    try:
+        import nltk
+        return nltk
+    except ModuleNotFoundError:
+        print("NLTK not found. Attempting to install via pip...")
+        try:
+            subprocess.check_call([sys.executable, "-m", "pip", "install", "nltk"])
+        except Exception as e:
+            print("Automatic install failed:", e)
+            print("Please install NLTK manually: pip install nltk")
+            sys.exit(1)
+        try:
+            import nltk
+            return nltk
+        except Exception as e:
+            print("Failed to import NLTK after installation:", e)
+            sys.exit(1)
+
+
+nltk = ensure_nltk()
+from nltk.chat.util import Chat, reflections
+
+# Define chatbot patterns and responses
+pairs = [
+    [
+        r"hi|hello|hey",
+        ["Hello! How can I help you today?", "Hi there!"]
+    ],
+    [
+        r"what is your name ?",
+        ["I am a simple NLP chatbot created using NLTK."]
+    ],
+    [
+        r"how are you ?",
+        ["I am doing great! How about you?"]
+    ],
+    [
+        r"what can you do ?",
+        ["I can answer basic questions using Natural Language Processing."]
+    ],
+    [
+        r"what is nlp ?",
+        ["NLP stands for Natural Language Processing. It allows computers to understand human language."]
+    ],
+    [
+        r"bye|exit|quit",
+        ["Goodbye! Have a nice day 🙂"]
+    ],
+    [
+        r"(.*)",
+        ["Sorry, I didn't understand that. Can you rephrase?"]
+    ]
+]
+
+# Create chatbot and start conversation
+chatbot = Chat(pairs, reflections)
+
+print("Chatbot is running. Type 'bye' to exit.")
+try:
+    chatbot.converse()
+except KeyboardInterrupt:
+    print('\nExiting. Goodbye!')
